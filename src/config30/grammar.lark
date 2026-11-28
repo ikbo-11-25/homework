@@ -1,0 +1,29 @@
+start: declaration* value
+
+declaration: NAME _DEFINE value
+?value: NUMBER -> number
+      | array
+      | mapping
+      | reference
+
+array: _ARRAY_OPEN [value (_COMMA value)*] _ARRAY_CLOSE
+mapping: _MAP_OPEN entry* _MAP_CLOSE
+entry: NAME _ASSIGN value _SEMICOLON
+reference: _REF_OPEN NAME _REF_CLOSE
+
+NAME: /[A-Z]+/
+NUMBER: /-?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?/
+_DEFINE: "<-"
+_ASSIGN: "="
+_SEMICOLON: ";"
+_COMMA: ","
+_ARRAY_OPEN: "<<"
+_ARRAY_CLOSE: ">>"
+_MAP_OPEN: "@{"
+_MAP_CLOSE: "}"
+_REF_OPEN: "$("
+_REF_CLOSE: ")"
+
+%import common.WS
+%ignore WS
+%ignore /%[^\r\n]*/
