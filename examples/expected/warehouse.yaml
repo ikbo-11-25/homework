@@ -1,0 +1,16 @@
+STORAGE:
+  AISLES: 12
+  LEVELS: [1, 2, 3, 4]
+  THRESHOLDS: [0.15, 0.85]
+  PALLET:
+    MAXMASS: 7.5e+2
+    MAXHEIGHT: 1.65
+SHIPPING:
+  SHIFTS:
+    - [8, 14]
+    - [14, 22]
+  DOCKS:
+    - CODE: 101
+      CAPACITY: 4
+    - CODE: 102
+      CAPACITY: 6

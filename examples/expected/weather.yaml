@@ -1,0 +1,15 @@
+STATION:
+  ID: 42
+  HEIGHT: 1.2e+3
+  PERIOD: 15
+SENSORS:
+  - ID: 1
+    LIMITS: [-40.0, 60]
+    CALIBRATION:
+      GAIN: 1.02
+      OFFSET: -0.25
+  - ID: 2
+    LIMITS: [0, 100]
+    CALIBRATION:
+      GAIN: 1.02
+      OFFSET: -0.25
