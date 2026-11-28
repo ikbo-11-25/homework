@@ -11,10 +11,20 @@
 Повторное объявление, неизвестная константа или повторный ключ являются
 ошибками. Числа нормализуются без потери десятичных цифр.
 
-Для проверки установите пакеты из `requirements.txt`
-в активное окружение Python и запустите тесты в PowerShell.
+Установите зависимости в окружение Python 3.10 или новее.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\run.bat --input "tests/fixtures/sample config.cfg"
+```
+
+YAML выводится в stdout, сообщения об ошибках в stderr. Можно использовать
+сокращённый ключ `-i` и открыть справку через `--help`.
+
+Тесты в PowerShell запускаются из корня проекта.
 
 ```powershell
 $env:PYTHONPATH = 'src'
-python -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
